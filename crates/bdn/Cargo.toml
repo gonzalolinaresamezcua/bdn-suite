@@ -1,0 +1,21 @@
+[package]
+name = "bdn"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.83"
+description = "BDN (Base de Datos numérica): ultra-fast, human-opaque, AI-controlled vector database"
+license = "MIT"
+readme = "README.md"
+
+[lib]
+name = "bdn"
+path = "src/lib.rs"
+
+[[bin]]
+name = "bdn"
+path = "src/main.rs"
+
+[dependencies]
+chacha20poly1305 = "0.10.1"
+memmap2 = "0.9.5"
+rand = "0.8.5"

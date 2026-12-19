@@ -1,0 +1,9 @@
+# BDN Suite configuration / Configuración de BDN Suite
+bind_host = "127.0.0.1"
+port = 8090
+data_dir = "/var/lib/bdn-suite"
+language = "es"
+company_name = "BDN Suite"
+enabled_modules = ["bi", "cpm", "crm", "erp", "hcm", "itsm", "pm", "scm"]
+auth_token = "change-me"
+admin_user = "admin"

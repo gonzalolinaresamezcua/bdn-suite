@@ -1,0 +1,12 @@
+[workspace]
+members = ["crates/bdn", "crates/bdn-suite"]
+resolver = "2"
+
+[profile.release]
+lto = true
+codegen-units = 1
+opt-level = 3
+strip = false
+
+[profile.bench]
+inherits = "release"

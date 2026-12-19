@@ -1,0 +1,29 @@
+[Unit]
+Description=BDN Suite (Software Empresarial BDN)
+After=network.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=bdn-suite
+Group=bdn-suite
+WorkingDirectory=/var/lib/bdn-suite
+ExecStart=/usr/local/bin/bdn-suite --config /etc/bdn-suite/bdn-suite.toml
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+LockPersonality=true
+MemoryDenyWriteExecute=true
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+ReadWritePaths=/var/lib/bdn-suite /etc/bdn-suite
+SystemCallArchitectures=native
+
+[Install]
+WantedBy=multi-user.target

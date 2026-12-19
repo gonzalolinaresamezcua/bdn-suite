@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BDN Suite</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%233ec6b0'/><text x='16' y='21' text-anchor='middle' font-size='11' font-family='sans-serif' fill='%2306221d'>BDN</text></svg>">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="login-view" class="login-wrap hidden">
+    <form id="login-form" class="login-card">
+      <div class="brand-mark">BDN</div>
+      <h1 data-i18n="login.title">Acceso</h1>
+      <p class="muted" data-i18n="app.tagline">Software Empresarial BDN</p>
+      <label><span data-i18n="login.user">Usuario</span><input id="login-user" autocomplete="username" value="admin"></label>
+      <label><span data-i18n="login.token">Token</span><input id="login-token" type="password" autocomplete="current-password"></label>
+      <p id="login-error" class="error hidden" data-i18n="login.error">Usuario o token incorrectos</p>
+      <button type="submit" data-i18n="login.submit">Entrar</button>
+    </form>
+  </div>
+
+  <div id="app-view" class="app hidden">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark small">BDN</span>
+        <div>
+          <strong id="company-name">BDN Suite</strong>
+          <div class="muted tiny" data-i18n="app.tagline">Software Empresarial BDN</div>
+        </div>
+      </div>
+      <form id="global-search" class="search">
+        <input id="search-input" data-i18n-placeholder="search.placeholder" placeholder="Buscar en todos los módulos con BDN…">
+        <button type="submit" data-i18n="action.search">Buscar</button>
+        <span id="search-latency" class="latency"></span>
+      </form>
+      <div class="top-actions">
+        <div class="lang-switch">
+          <button type="button" data-lang="es">ES</button>
+          <button type="button" data-lang="en">EN</button>
+        </div>
+        <button type="button" id="btn-settings" class="ghost" data-i18n="nav.settings">Ajustes</button>
+        <button type="button" id="btn-logout" class="ghost" data-i18n="nav.logout">Salir</button>
+      </div>
+    </header>
+    <div class="shell">
+      <nav id="sidebar" class="sidebar"></nav>
+      <main id="main" class="main"></main>
+    </div>
+  </div>
+
+  <div id="search-panel" class="drawer hidden">
+    <div class="drawer-card">
+      <div class="drawer-head">
+        <h2 data-i18n="search.results">Resultados BDN</h2>
+        <button type="button" id="search-close" class="ghost">×</button>
+      </div>
+      <p id="search-latency-modal" class="latency"></p>
+      <div id="search-results"></div>
+    </div>
+  </div>
+
+  <div id="modal" class="modal hidden">
+    <form id="record-form" class="modal-card">
+      <h2 id="modal-title"></h2>
+      <div id="modal-fields" class="form-grid"></div>
+      <div class="modal-actions">
+        <button type="button" id="modal-cancel" class="ghost" data-i18n="action.cancel">Cancelar</button>
+        <button type="submit" data-i18n="action.save">Guardar</button>
+      </div>
+    </form>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="app.js"></script>
+</body>
+</html>
