@@ -1,0 +1,21 @@
+name: release
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustup show && cargo build --release --bin bdn-suite
+      - run: |
+          mkdir pkg && cp target/release/bdn-suite pkg/ && cp install.sh bdn-suite.example.toml README.md LICENSE pkg/
+          tar czf bdn-suite-linux-x86_64.tar.gz -C pkg .
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view v0.1.0 || gh release create v0.1.0 --title "v0.1.0" --notes "Binario portable Linux x86-64 (GLIBC >= 2.34)." --target main
+          gh release upload v0.1.0 bdn-suite-linux-x86_64.tar.gz --clobber

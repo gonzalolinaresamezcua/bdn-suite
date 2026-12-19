@@ -100,8 +100,22 @@ MIT
 
 ## Descarga
 
-Página oficial: https://serverflesk.es/software_empresarial/
+Paquete Linux x86-64: https://github.com/gonzalolinaresamezcua/bdn-suite/releases/latest/download/bdn-suite-linux-x86_64.tar.gz
+
+Instalación en una línea:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/gonzalolinaresamezcua/bdn-suite/main/install.sh | sudo bash
+```
+
+Compatible con Ubuntu 22.04 / 24.04 / 26.04 LTS y con el modo reverse-proxy de [ServerFlesk](https://serverflesk.es).
 
 Motor BDN: [gonzalolinaresamezcua/bdn](https://github.com/gonzalolinaresamezcua/bdn)
 
 Licencia MIT.
+
+## Páginas oficiales
+
+- [Página oficial de Software Empresarial BDN](https://serverflesk.es/software_empresarial/)
+- [Página oficial de BDN](https://serverflesk.es/bdn/)
+- [ServerFlesk](https://serverflesk.es)

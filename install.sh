@@ -9,7 +9,7 @@ DOMAIN=""
 MODE="standalone"
 NONINTERACTIVE=0
 SEED=0
-DOWNLOAD_URL="${BDN_SUITE_URL:-https://serverflesk.es/software_empresarial/bdn-suite-linux-x86_64.tar.gz}"
+DOWNLOAD_URL="${BDN_SUITE_URL:-https://github.com/gonzalolinaresamezcua/bdn-suite/releases/latest/download/bdn-suite-linux-x86_64.tar.gz}"
 PREFIX_BIN="/usr/local/bin"
 ETC_DIR="/etc/bdn-suite"
 DATA_DIR="/var/lib/bdn-suite"
@@ -31,8 +31,8 @@ BDN Suite installer / Instalador de BDN Suite
 
 Usage / Uso:
   sudo ./install.sh [options]
-  curl -fsSL https://serverflesk.es/software_empresarial/install.sh | sudo bash
-  curl -fsSL https://serverflesk.es/software_empresarial/install.sh | sudo bash -s -- --mode serverflesk --domain empresa.es --lang es --modules crm,erp,bi
+  curl -fsSL https://raw.githubusercontent.com/gonzalolinaresamezcua/bdn-suite/main/install.sh | sudo bash
+  curl -fsSL https://raw.githubusercontent.com/gonzalolinaresamezcua/bdn-suite/main/install.sh | sudo bash -s -- --mode serverflesk --domain empresa.es --lang es --modules crm,erp,bi
 
 Options / Opciones:
   --lang es|en                 UI and installer language (default: es)
