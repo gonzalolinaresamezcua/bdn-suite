@@ -26,7 +26,7 @@ fn sample(module: &str, entity: &str) -> serde_json::Map<String, Value> {
         ("erp", "purchase_orders") => json!({"number":"PO-T","supplier":"Prov","total":40.0,"status":"open"}),
         ("cpm", "budgets") => json!({"department":"IT","period":"2026-Q4","planned":1000.0,"actual":800.0}),
         ("cpm", "reports") => json!({"title":"Informe test","period":"2026-Q4"}),
-        ("hcm", "employees") => json!({"name":"Eva Test","role":"Analista","salary":3[REDACTED].0}),
+        ("hcm", "employees") => json!({"name":"Eva Test","role":"Analista","salary":30000.0}),
         ("hcm", "time_entries") => json!({"employee":"Eva Test","date":"2026-12-18","hours":8}),
         ("hcm", "leave_requests") => json!({"employee":"Eva Test","leave_type":"vacation","status":"pending"}),
         ("bi", "snapshots") => json!({"title":"Snapshot test","period":"2026-12"}),
