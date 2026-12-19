@@ -4,6 +4,33 @@ Suite empresarial modular, ligera y autoalojada. Un único binario Rust sirve la
 
 Compatible con Ubuntu 22.04 / 24.04 / 26.04 LTS y con el modo reverse-proxy de **ServerFlesk**.
 
+## Instalación rápida / Quick install
+
+**Ubuntu 22.04 / 24.04 / 26.04 LTS (standalone, puerto 8090 / port 8090):**
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/gonzalolinaresamezcua/bdn-suite/main/install.sh | sudo bash
+```
+
+**[ServerFlesk](https://serverflesk.es) (reverse proxy Nginx, sin editar Nginx a mano / no manual Nginx edits):**
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/gonzalolinaresamezcua/bdn-suite/main/install.sh | sudo bash -s -- --mode serverflesk --domain tu-dominio.com --base-path /suite
+```
+
+Al terminar, el instalador imprime el usuario (`admin`), el token generado y la URL de acceso (`https://tu-dominio.com/suite/`). / When it finishes, the installer prints the user (`admin`), the generated token and the access URL.
+
+**Desde el paquete descargado / From the downloaded release package:**
+
+```bash
+curl -fsSLO https://github.com/gonzalolinaresamezcua/bdn-suite/releases/latest/download/bdn-suite-linux-x86_64.tar.gz
+mkdir bdn-suite && tar xzf bdn-suite-linux-x86_64.tar.gz -C bdn-suite && cd bdn-suite
+sudo ./install.sh                                                          # standalone
+sudo ./install.sh --mode serverflesk --domain tu-dominio.com --base-path /suite   # ServerFlesk
+```
+
+Con el paquete descargado el instalador usa el binario incluido y no necesita descargar nada más. / With the downloaded package the installer uses the bundled binary and downloads nothing else.
+
 ## English
 
 BDN Suite is a modular enterprise suite for Linux. The backend is a single Rust binary (`axum` + `tokio` + BDN). The web UI is embedded vanilla JavaScript, so production needs no Node.js runtime.
@@ -43,13 +70,20 @@ cp bdn-suite.example.toml bdn-suite.toml
 ### Install
 
 ```bash
-sudo ./install.sh --lang es --modules all --port 8090 --mode standalone --seed-demo
-sudo ./install.sh --lang es --modules all --port 8090 --domain empresa.example --mode serverflesk --non-interactive
+# Standalone (listens on 0.0.0.0:8090)
+sudo ./install.sh --lang en --modules all --port 8090 --mode standalone --seed-demo
+
+# ServerFlesk: reverse proxy at https://your-domain.com/suite/
+sudo ./install.sh --mode serverflesk --domain your-domain.com --base-path /suite --non-interactive
 ```
+
+Options: `--lang es|en`, `--modules all|crm,erp,...`, `--port`, `--mode standalone|serverflesk`, `--domain`, `--base-path`, `--url`, `--seed-demo`, `--non-interactive`, `--help`.
 
 Install paths: `/usr/local/bin/bdn-suite`, `/etc/bdn-suite/bdn-suite.toml`, `/var/lib/bdn-suite/`, `bdn-suite.service`.
 
-In ServerFlesk mode the installer writes `/etc/nginx/fresk-apps/<domain>/server/zz-bdn-suite.conf` and binds the service to `127.0.0.1`, without touching ServerFlesk ports or certificates.
+In ServerFlesk mode the installer binds the service to `127.0.0.1` and writes `/etc/nginx/fresk-apps/<domain>/server/zz-bdn-suite.conf` with the reverse proxy for `--base-path` (default `/bdn-suite`; `suite`, `/suite` and `/suite/` all mean `/suite`; `/` is rejected because the root belongs to the site). It then runs `nginx -t` and, only if the test passes, `systemctl reload nginx`. If the test fails, the previous snippet is restored (or the new one removed), so Nginx is never left broken. ServerFlesk ports and certificates are not touched.
+
+Re-running the installer is safe: it upgrades the binary, keeps the configuration, data and token, and restarts the service.
 
 ## Español
 
@@ -78,14 +112,17 @@ cp bdn-suite.example.toml bdn-suite.toml
 
 Abra `http://127.0.0.1:8090/`. Usuario `admin` y el token de `bdn-suite.toml`. El idioma por defecto es español y se puede cambiar al inglés en la barra superior.
 
-### Instalar en Ubuntu LTS
+### Instalar en Ubuntu LTS y ServerFlesk
 
 ```bash
+# Standalone (escucha en 0.0.0.0:8090)
 sudo ./install.sh --lang es --modules all --port 8090 --mode standalone
-sudo ./install.sh --mode serverflesk --domain empresa.example --port 8090 --non-interactive
+
+# ServerFlesk: reverse proxy en https://tu-dominio.com/suite/
+sudo ./install.sh --mode serverflesk --domain tu-dominio.com --base-path /suite --non-interactive
 ```
 
-El instalador crea el usuario de sistema `bdn-suite`, el servicio systemd endurecido y, en modo ServerFlesk, el snippet Nginx listo para `/bdn-suite/`.
+El instalador crea el usuario de sistema `bdn-suite`, el servicio systemd endurecido y, en modo ServerFlesk, el snippet Nginx para `--base-path` (por defecto `/bdn-suite`; `suite`, `/suite` y `/suite/` equivalen a `/suite`; `/` se rechaza porque la raíz pertenece al propio sitio). Después ejecuta `nginx -t` y, solo si es válido, `systemctl reload nginx`. Si falla, restaura el snippet anterior (o elimina el nuevo), así que Nginx nunca queda roto. Ejecutarlo de nuevo es seguro: actualiza el binario y conserva configuración, datos y token.
 
 ## Datos en BDN
 
@@ -102,11 +139,7 @@ MIT
 
 Paquete Linux x86-64: https://github.com/gonzalolinaresamezcua/bdn-suite/releases/latest/download/bdn-suite-linux-x86_64.tar.gz
 
-Instalación en una línea:
-
-```bash
-curl -fsSL https://raw.githubusercontent.com/gonzalolinaresamezcua/bdn-suite/main/install.sh | sudo bash
-```
+Instalación en una línea y desde el paquete: ver [Instalación rápida](#instalación-rápida--quick-install).
 
 Compatible con Ubuntu 22.04 / 24.04 / 26.04 LTS y con el modo reverse-proxy de [ServerFlesk](https://serverflesk.es).
 
