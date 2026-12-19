@@ -116,6 +116,4 @@ Licencia MIT.
 
 ## Páginas oficiales
 
-- [Página oficial de Software Empresarial BDN](https://serverflesk.es/software_empresarial/)
-- [Página oficial de BDN](https://serverflesk.es/bdn/)
 - [ServerFlesk](https://serverflesk.es)
